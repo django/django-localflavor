@@ -10,7 +10,8 @@ New flavors:
 
 New fields for existing flavors:
 
-- None
+- JP: Added ``JPPostalCodeField``, ``JPPrefectureField``, and
+  ``JPPrefectureCodeField`` model fields and ``JPPostalCodeValidator``.
 
 Modifications to existing flavors:
 
