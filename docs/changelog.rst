@@ -14,6 +14,8 @@ New fields for existing flavors:
 
 Modifications to existing flavors:
 
+- Removed the deprecated ``localflavor.kw.forms.is_valid_kw_civilid_checksum()``.
+  Use ``localflavor.kw.utils.is_valid_civil_id()`` instead.
 - Accept Odisha and Ladakh in ``INStateField``
   (`gh-555 <https://github.com/django/django-localflavor/pull/555>`_).
 - Add Papua Barat Daya, Papua Pegunungan, Papua Selatan and Papua Tengah to ``IDProvinceSelect``

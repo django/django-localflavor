@@ -115,6 +115,7 @@ Authors
 * Paul Donohue
 * Paulo Poiati
 * Peter J. Farrell
+* Pranjul
 * Rael Max
 * Ramiro Morales
 * Raphael Michel
