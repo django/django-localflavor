@@ -11,7 +11,7 @@ New flavors:
 New fields for existing flavors:
 
 - Added ``PKCNICField`` form field for the Pakistani CNIC number
-  (`gh-XXX <https://github.com/django/django-localflavor/pull/XXX>`_).
+  (`gh-560 <https://github.com/django/django-localflavor/pull/XXX>`_).
 
 Modifications to existing flavors:
 
