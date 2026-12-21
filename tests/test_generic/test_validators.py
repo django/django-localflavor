@@ -24,3 +24,30 @@ class TestVATINValidator(unittest.TestCase):
             self.validator('XX99999999')
         e = cm.exception
         self.assertIn("XX is not a valid country code.", e.messages)
+
+    def test_strict_validation(self):
+        validator = validators.VATINValidator(strict=True)
+        for value in (self.VALID_VATIN, 'EL123456783', 'GB980780684', 'GBGD001'):
+            with self.subTest(value=value):
+                validator(value)
+
+        for value in ('DE284754039', 'GB980780685'):
+            with self.subTest(value=value):
+                self.validator(value)
+                with self.assertRaises(ValidationError) as cm:
+                    validator(value)
+                self.assertEqual(cm.exception.code, 'vatin')
+                self.assertEqual(cm.exception.params, {'vatin': value})
+
+    def test_strict_preserves_format_and_country_checks(self):
+        validator = validators.VATINValidator(strict=True)
+        for value, code in (
+            ('DE 284 754 038', 'vatin'),
+            ('DE99999999', 'vatin'),
+            ('de284754038', 'country_code'),
+            ('XX99999999', 'country_code'),
+        ):
+            with self.subTest(value=value):
+                with self.assertRaises(ValidationError) as cm:
+                    validator(value)
+                self.assertEqual(cm.exception.code, code)

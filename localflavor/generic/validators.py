@@ -5,6 +5,8 @@ from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.utils.deconstruct import deconstructible
 from django.utils.translation import gettext_lazy as _
 from stdnum import ean, iban
+from stdnum.eu import vat as eu_vat
+from stdnum.gb import vat as gb_vat
 
 from .countries.iso_3166 import ISO_3166_1_ALPHA2_COUNTRY_CODES
 
@@ -381,7 +383,13 @@ class VATINValidator:
     """
     A validator for VAT identification numbers.
 
-    Currently only supports European VIES VAT identification numbers.
+    By default, only the format is checked. Set ``strict=True`` to also apply
+    the country-specific checks provided by python-stdnum, including checksums
+    where available. This does not query VIES or verify registration.
+
+    .. versionadded:: 6.0
+
+        The ``strict`` option.
 
     See https://en.wikipedia.org/wiki/VAT_identification_number
     """
@@ -390,22 +398,25 @@ class VATINValidator:
         'vatin': _('%(vatin)s is not a valid VAT identification number.'),
     }
 
-    def __call__(self, value):
-        country_code, number = self.clean(value)
-        try:
-            match = re.match(VATIN_PATTERN_MAP[country_code], value)
-            if not match:
-                raise ValidationError(
-                    self.messages['vatin'],
-                    code='vatin',
-                    params={'vatin': value}
-                )
+    def __init__(self, *, strict=False):
+        self.strict = strict
 
-        except KeyError:
+    def __call__(self, value):
+        country_code, _ = self.clean(value)
+        pattern = VATIN_PATTERN_MAP.get(country_code)
+        if pattern is None:
             raise ValidationError(
                 self.messages['country_code'],
                 code='country_code',
                 params={'country_code': country_code}
+            )
+
+        vat = gb_vat if country_code == 'GB' else eu_vat
+        if not re.match(pattern, value) or (self.strict and not vat.is_valid(value)):
+            raise ValidationError(
+                self.messages['vatin'],
+                code='vatin',
+                params={'vatin': value}
             )
 
     def clean(self, value):

@@ -23,6 +23,8 @@ Modifications to existing flavors:
 
 Other changes:
 
+- Added a ``strict`` option to ``VATINValidator`` for country-specific validation
+  with python-stdnum (`gh-375 <https://github.com/django/django-localflavor/issues/375>`_).
 - Add more project links to pyproject.toml
   (`gh-551 <https://github.com/django/django-localflavor/pull/551>`_).
 - Add Django 6.0 and 6.1 classifiers to pyproject.toml
