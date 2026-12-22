@@ -383,13 +383,14 @@ class VATINValidator:
     """
     A validator for VAT identification numbers.
 
-    By default, only the format is checked. Set ``strict=True`` to also apply
-    the country-specific checks provided by python-stdnum, including checksums
-    where available. This does not query VIES or verify registration.
+    Checks the format and applies country-specific checks from python-stdnum,
+    including checksums where available. Validation is local and does not
+    confirm registration with VIES.
 
-    .. versionadded:: 6.0
+    .. versionchanged:: 6.0
 
-        The ``strict`` option.
+        Country-specific checks are enabled by default. Pass ``strict=False``
+        to retain the previous format-only validation.
 
     See https://en.wikipedia.org/wiki/VAT_identification_number
     """
@@ -398,7 +399,7 @@ class VATINValidator:
         'vatin': _('%(vatin)s is not a valid VAT identification number.'),
     }
 
-    def __init__(self, *, strict=False):
+    def __init__(self, *, strict=True):
         self.strict = strict
 
     def __call__(self, value):

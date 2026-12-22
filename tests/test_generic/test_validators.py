@@ -25,29 +25,34 @@ class TestVATINValidator(unittest.TestCase):
         e = cm.exception
         self.assertIn("XX is not a valid country code.", e.messages)
 
-    def test_strict_validation(self):
-        validator = validators.VATINValidator(strict=True)
-        for value in (self.VALID_VATIN, 'EL123456783', 'GB980780684', 'GBGD001'):
-            with self.subTest(value=value):
-                validator(value)
-
-        for value in ('DE284754039', 'GB980780685'):
+    def test_country_specific_validation(self):
+        for value in ('EL123456783', 'GB980780684', 'GBGD001'):
             with self.subTest(value=value):
                 self.validator(value)
+
+    def test_invalid_checksum(self):
+        for value in ('DE284754039', 'GB980780685'):
+            with self.subTest(value=value):
                 with self.assertRaises(ValidationError) as cm:
-                    validator(value)
+                    self.validator(value)
                 self.assertEqual(cm.exception.code, 'vatin')
                 self.assertEqual(cm.exception.params, {'vatin': value})
 
-    def test_strict_preserves_format_and_country_checks(self):
-        validator = validators.VATINValidator(strict=True)
-        for value, code in (
-            ('DE 284 754 038', 'vatin'),
-            ('DE99999999', 'vatin'),
-            ('de284754038', 'country_code'),
-            ('XX99999999', 'country_code'),
-        ):
+    def test_format_only_validation(self):
+        validator = validators.VATINValidator(strict=False)
+        for value in ('DE284754039', 'GB980780685'):
             with self.subTest(value=value):
-                with self.assertRaises(ValidationError) as cm:
-                    validator(value)
-                self.assertEqual(cm.exception.code, code)
+                validator(value)
+
+    def test_format_and_country_checks(self):
+        for validator in (self.validator, validators.VATINValidator(strict=False)):
+            for value, code in (
+                ('DE 284 754 038', 'vatin'),
+                ('DE99999999', 'vatin'),
+                ('de284754038', 'country_code'),
+                ('XX99999999', 'country_code'),
+            ):
+                with self.subTest(strict=validator.strict, value=value):
+                    with self.assertRaises(ValidationError) as cm:
+                        validator(value)
+                    self.assertEqual(cm.exception.code, code)
