@@ -139,6 +139,7 @@ Authors
 * Trey Hunner
 * Tyler Ball
 * Vaclav Rehak
+* Vedant Kumar
 * Venelin Stoykov
 * Vishal Pandey
 * Vladimir Nani

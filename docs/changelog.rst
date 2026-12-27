@@ -20,6 +20,8 @@ Modifications to existing flavors:
   (`gh-555 <https://github.com/django/django-localflavor/pull/555>`_).
 - Add Papua Barat Daya, Papua Pegunungan, Papua Selatan and Papua Tengah to ``IDProvinceSelect``
   (`gh-557 <https://github.com/django/django-localflavor/pull/557>`_).
+- Fix ``CONITField`` rejecting NITs whose check digit is 1 because the weighted sum leaves a
+  remainder of 1, such as 899.999.068-1, and accepting the same NITs with a check digit of 0.
 
 Other changes:
 

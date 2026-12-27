@@ -60,7 +60,7 @@ class CONITField(RegexField):
         if tmp > 1:
             dv = 11 - tmp
         else:
-            dv = 0
+            dv = tmp
         return str(dv)
 
     def _format(self, nit, check_digit):
