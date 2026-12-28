@@ -53,6 +53,8 @@ class COLocalFlavorTests(SimpleTestCase):
             '375478370': '37547837-0',
             '796273731': '79627373-1',
             '9002271403': '900227140-3',
+            '899999068-1': '899999068-1',
+            '8999990681': '899999068-1',
         }
         invalid = {
             '2-375478370-9': error_format,
@@ -62,5 +64,6 @@ class COLocalFlavorTests(SimpleTestCase):
             '37547837-5': error_invalid,
             '37547837-2': error_invalid,
             '9002271401': error_invalid,
+            '899999068-0': error_invalid,
         }
         self.assertFieldOutput(CONITField, valid, invalid)

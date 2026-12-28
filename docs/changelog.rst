@@ -10,6 +10,9 @@ Breaking data changes:
   accepted VAT numbers may fail validation, for example if a check digit is
   incorrect. Use ``VATINValidator(strict=False)`` to retain the previous
   format-only validation.
+- CO: Earlier versions of ``CONITField`` incorrectly accepted some invalid NITs, such as
+  899999068-0, so invalid entries could be present in stored data. A form loaded with one of
+  these entries can't be saved again after this update, so they should be checked after updating.
 
 New flavors:
 
@@ -27,6 +30,9 @@ Modifications to existing flavors:
   (`gh-555 <https://github.com/django/django-localflavor/pull/555>`_).
 - Add Papua Barat Daya, Papua Pegunungan, Papua Selatan and Papua Tengah to ``IDProvinceSelect``
   (`gh-557 <https://github.com/django/django-localflavor/pull/557>`_).
+- Fix ``CONITField`` rejecting NITs whose check digit is 1 because the weighted sum leaves a
+  remainder of 1, such as 899.999.068-1, and accepting the same NITs with a check digit of 0
+  (`gh-562 <https://github.com/django/django-localflavor/pull/562>`_).
 
 Other changes:
 
