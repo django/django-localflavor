@@ -2,7 +2,7 @@ import re
 
 from django.test import TestCase
 
-from localflavor.pk.forms import PKPostCodeField, PKStateSelect
+from localflavor.pk.forms import PKCNICField, PKPostCodeField, PKStateSelect
 
 from .forms import PakistaniPlaceForm
 
@@ -86,3 +86,25 @@ class PKLocalflavorTests(TestCase):
             '123456': error_format,
         }
         self.assertFieldOutput(PKPostCodeField, valid, invalid)
+
+    def test_PKCNICField(self):
+        error_format = ['Enter a valid CNIC number in XXXXX-XXXXXXX-X format.']
+        valid = {
+            '35202-1234567-1': '35202-1234567-1',
+            '3520212345671': '35202-1234567-1',
+            '35202 1234567 1': '35202-1234567-1',
+            ' 61101-7654321-2 ': '61101-7654321-2',
+            '42101-0000001-8': '42101-0000001-8',
+        }
+        invalid = {
+            '35202-1234567': error_format,
+            '35202-12345671-1': error_format,
+            '352021234567': error_format,
+            '35202123456711': error_format,
+            '05202-1234567-1': error_format,
+            '35202_1234567_1': error_format,
+            'ABCDE-1234567-1': error_format,
+            '35202--1234567-1': error_format,
+        }
+        self.assertFieldOutput(PKCNICField, valid, invalid)
+
