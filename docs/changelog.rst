@@ -10,6 +10,9 @@ Breaking data changes:
   accepted VAT numbers may fail validation, for example if a check digit is
   incorrect. Use ``VATINValidator(strict=False)`` to retain the previous
   format-only validation.
+- CO: Earlier versions of ``CONITField`` incorrectly accepted some invalid NITs, such as
+  899999068-0, so invalid entries could be present in stored data. A form loaded with one of
+  these entries can't be saved again after this update, so they should be checked after updating.
 
 New flavors:
 
