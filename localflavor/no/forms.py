@@ -50,7 +50,7 @@ class NOSocialSecurityNumber(CharField):
         self.birthday = self._get_birthday(value)
         self.gender = self._get_gender(value)
 
-        digits = map(int, list(value))
+        digits = [int(digit) for digit in value]
         weight_1 = [3, 7, 6, 1, 8, 9, 4, 5, 2, 1, 0]
         weight_2 = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2, 1]
 
