@@ -1,4 +1,5 @@
 from django.core.exceptions import ImproperlyConfigured, ValidationError
+from django.forms import TextInput
 from django.test import SimpleTestCase, TestCase
 from django.utils import formats
 
@@ -419,14 +420,18 @@ class IBANTests(TestCase):
             "iban": "RU03 0445 2522 5408 1781 0538 0913 1041 9",
         })
         self.assertEqual(None, form.fields["iban"].max_length)
-        self.assertEqual(42, form.fields["iban"].widget.attrs["max_length"])
+        self.assertIn('maxlength="42"', str(form["iban"]))
 
         form.save()  # Not validation error raised.
 
     def test_form_field_input_max_length_without_model_form(self):
         form_field = IBANFormField()
         self.assertEqual(None, form_field.max_length)
-        self.assertEqual(42, form_field.widget.attrs["max_length"])
+        self.assertIn('maxlength="42"', form_field.widget.render("iban", ""))
+
+    def test_form_field_preserves_widget_maxlength(self):
+        form_field = IBANFormField(widget=TextInput(attrs={"maxlength": 25}))
+        self.assertIn('maxlength="25"', form_field.widget.render("iban", ""))
 
 
 class BICTests(TestCase):
