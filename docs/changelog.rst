@@ -33,6 +33,7 @@ Modifications to existing flavors:
 - Fix ``CONITField`` rejecting NITs whose check digit is 1 because the weighted sum leaves a
   remainder of 1, such as 899.999.068-1, and accepting the same NITs with a check digit of 0
   (`gh-562 <https://github.com/django/django-localflavor/pull/562>`_).
+- Fix ``IBANFormField`` rendering ``max_length`` instead of ``maxlength`` on the input.
 
 Other changes:
 

@@ -83,9 +83,8 @@ class IBANFormField(forms.CharField):
         self.default_validators = [IBANValidator(use_nordea_extensions, include_countries)]
         super().__init__(**kwargs)
 
-        # We still need to use max_length=42 in the <input ...> instead of max_length=34 (from the model) to
-        # account for the spaces in the formatted value.
-        self.widget.attrs["max_length"] = 42
+        # Allow for the eight spaces in a formatted 34-character IBAN.
+        self.widget.attrs.setdefault("maxlength", 42)
 
     def to_python(self, value):
         value = super().to_python(value)

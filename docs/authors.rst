@@ -26,6 +26,7 @@ Authors
 * Andres Torres Marroquin
 * Andrew Godwin
 * Anton Zhyltsou
+* Anurag Tummapudi
 * Arthur de Jong
 * Aymeric Augustin
 * babastienne
