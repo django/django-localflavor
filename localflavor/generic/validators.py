@@ -173,8 +173,11 @@ class IBANValidator:
                     raise ImproperlyConfigured(msg)
 
     def __eq__(self, other):
-        return (self.use_nordea_extensions == other.use_nordea_extensions and
-                self.include_countries == other.include_countries)
+        return (
+            isinstance(other, IBANValidator) and
+            self.use_nordea_extensions == other.use_nordea_extensions and
+            self.include_countries == other.include_countries
+        )
 
     @staticmethod
     def iban_checksum(value):
@@ -259,8 +262,9 @@ class BICValidator:
     """
 
     def __eq__(self, other):
-        # There is no outside modification of properties so this should always be true by default.
-        return True
+        # There are no properties to compare, so any two BIC validators are
+        # equal, but a BIC validator is never equal to another type.
+        return isinstance(other, BICValidator)
 
     def __call__(self, value):
         if value is None:
@@ -321,8 +325,11 @@ class EANValidator:
         self.strip_nondigits = strip_nondigits
 
     def __eq__(self, other):
-        return ((not hasattr(self, 'message') or self.message == other.message) and
-                self.strip_nondigits == other.strip_nondigits)
+        return (
+            isinstance(other, EANValidator) and
+            self.message == other.message and
+            self.strip_nondigits == other.strip_nondigits
+        )
 
     def __call__(self, value):
         if value is None:
@@ -401,6 +408,12 @@ class VATINValidator:
 
     def __init__(self, *, strict=True):
         self.strict = strict
+
+    def __eq__(self, other):
+        return (
+            isinstance(other, VATINValidator) and
+            self.strict == other.strict
+        )
 
     def __call__(self, value):
         country_code, _ = self.clean(value)

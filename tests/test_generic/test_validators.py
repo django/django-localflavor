@@ -13,6 +13,18 @@ class TestVATINValidator(unittest.TestCase):
     def test_valid_vatin(self):
         self.validator(self.VALID_VATIN)
 
+    def test_equality(self):
+        self.assertEqual(validators.VATINValidator(), validators.VATINValidator())
+        self.assertEqual(
+            validators.VATINValidator(strict=False),
+            validators.VATINValidator(strict=False),
+        )
+        self.assertNotEqual(
+            validators.VATINValidator(), validators.VATINValidator(strict=False)
+        )
+        self.assertNotEqual(validators.VATINValidator(), validators.BICValidator())
+        self.assertNotEqual(validators.VATINValidator(), 'DE284754038')
+
     def test_invalid_vatin(self):
         with self.assertRaises(ValidationError) as cm:
             self.validator('DE99999999')
