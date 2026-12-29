@@ -36,6 +36,12 @@ Modifications to existing flavors:
 
 Other changes:
 
+- Fix equality of the generic ``IBANValidator``, ``BICValidator``,
+  ``EANValidator`` and ``VATINValidator``: comparing them with another
+  validator type or a non-validator no longer raises ``AttributeError`` or
+  reports equality, and two ``VATINValidator`` instances with the same
+  ``strict`` setting are now equal. This lets Django's migration
+  autodetector notice when a field's validator is replaced.
 - ``VATINValidator`` now uses python-stdnum for country-specific validation
   by default (`gh-375 <https://github.com/django/django-localflavor/issues/375>`_).
 - Add more project links to pyproject.toml

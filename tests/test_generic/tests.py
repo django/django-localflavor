@@ -252,6 +252,12 @@ class IBANTests(TestCase):
                 iban2 = IBANValidator(**test_case)
                 self.assertEqual(iban1, iban2, msg="IBAN validators with equal parameters are not equal.")
 
+        self.assertNotEqual(IBANValidator(), BICValidator())
+        self.assertNotEqual(IBANValidator(), 'NL02ABNA0123456789')
+        self.assertNotEqual(
+            IBANValidator(), IBANValidator(use_nordea_extensions=True)
+        )
+
     def test_iban_fields(self):
         """Test the IBAN model and form field."""
         valid = {
@@ -470,6 +476,8 @@ class BICTests(TestCase):
         bic1 = BICValidator()
         bic2 = BICValidator()
         self.assertEqual(bic1, bic2, msg="BIC validators are not equal.")
+        self.assertNotEqual(bic1, IBANValidator())
+        self.assertNotEqual(bic1, 'DEUTDEFF')
 
         # Call to the deconstruct method to see if it exists.
         bic1.deconstruct()
@@ -565,6 +573,10 @@ class EANTests(TestCase):
                 ean1 = EANValidator(**test_case)
                 ean2 = EANValidator(**test_case)
                 self.assertEqual(ean1, ean2, msg="EAN validators with equal parameters are not equal.")
+
+        self.assertNotEqual(EANValidator(), BICValidator())
+        self.assertNotEqual(EANValidator(), '4006381333931')
+        self.assertNotEqual(EANValidator(), EANValidator(strip_nondigits=True))
 
     def test_ean_validator_strip_nondigits(self):
         valid = [

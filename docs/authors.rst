@@ -29,6 +29,7 @@ Authors
 * Arthur de Jong
 * Aymeric Augustin
 * babastienne
+* baimocn
 * baffolobill
 * Baptiste Darthenay
 * Ben Davis
