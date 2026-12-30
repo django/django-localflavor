@@ -68,6 +68,9 @@ class NOLocalFlavorTests(SimpleTestCase):
             '12': error_format,
             'abcdefgh': error_format,
             '40151398876': error_format,
+            '12031399910': error_format,  # wrong first check digit
+            '12031399903': error_format,  # wrong second check digit
+            '12031399588': error_format,  # wrong second check digit
         }
         self.assertFieldOutput(NOSocialSecurityNumber, valid, invalid)
 

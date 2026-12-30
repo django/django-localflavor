@@ -13,6 +13,10 @@ Breaking data changes:
 - CO: Earlier versions of ``CONITField`` incorrectly accepted some invalid NITs, such as
   899999068-0, so invalid entries could be present in stored data. A form loaded with one of
   these entries can't be saved again after this update, so they should be checked after updating.
+- NO: Earlier versions of ``NOSocialSecurityNumber`` incorrectly accepted numbers with a wrong
+  last digit, such as 12031399903, so invalid entries could be present in stored data. A form
+  loaded with one of these entries can't be saved again after this update, so they should be
+  checked after updating.
 
 New flavors:
 
@@ -33,6 +37,9 @@ Modifications to existing flavors:
 - Fix ``CONITField`` rejecting NITs whose check digit is 1 because the weighted sum leaves a
   remainder of 1, such as 899.999.068-1, and accepting the same NITs with a check digit of 0
   (`gh-562 <https://github.com/django/django-localflavor/pull/562>`_).
+- Fix ``NOSocialSecurityNumber`` never checking the second check digit, the last digit of the
+  number
+  (`gh-564 <https://github.com/django/django-localflavor/pull/564>`_).
 
 Other changes:
 
